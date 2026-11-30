@@ -11,7 +11,7 @@ export function Cart() {
   const isCartEmpty = cartCounter.length === 0
 
   const enviarPedido = () => {
-    const numero = "584161854893"
+    const numero = "584261854893"
 
     const detalle = cartCounter.map(
         (item) =>`• ${item.name} x${item.count} - $${item.price * item.count}`)
