@@ -1,5 +1,4 @@
 import { useCart } from "../context/useCart"
-import { Link } from "react-router"
 
 export function Cart() {
   const { cartCounter, removeFromCart } = useCart()
@@ -10,6 +9,20 @@ export function Cart() {
   )
 
   const isCartEmpty = cartCounter.length === 0
+
+  const enviarPedido = () => {
+    const numero = "584161854893"
+
+    const detalle = cartCounter.map(
+        (item) =>`• ${item.name} x${item.count} - $${item.price * item.count}`)
+      .join("\n")
+
+    const mensaje = `Hola, quiero hacer el siguiente pedido:\n\n${detalle}\n\nTotal a pagar: $${totalCarrito}`
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
+
+    window.open(url, "_blank", "noopener,noreferrer")
+  }
 
   return (
     <div className="container mt-4">
@@ -48,20 +61,22 @@ export function Cart() {
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan="4" className="text-end">
+              <td colSpan="3" className="text-end">
                 <strong>Total a pagar:</strong>
               </td>
               <td>
                 <strong>${totalCarrito}</strong>
               </td>
+              <td></td>
             </tr>
           </tfoot>
         </table>
       )}
+
       {!isCartEmpty && (
-        <Link to="/checkOut" className="btn btn-primary mt-2">
-          Finalizar Compra
-        </Link>
+        <button className="btn btn-success mt-2" onClick={enviarPedido}>
+          Finalizar Compra por WhatsApp
+        </button>
       )}
     </div>
   )
