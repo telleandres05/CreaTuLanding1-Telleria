@@ -36,9 +36,9 @@ if (docSnap.exists()) {
 }
 }
 
-export const clientOrder = async (orden) => {
-
-await addDoc(collection(db, "orders"), orden)
+export async function clientOrder(order) {
+  const docRef = await addDoc(collection(db, "pedidos"), order)
+  return docRef.id
 }
 
 
